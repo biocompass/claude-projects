@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study Match — AI-Powered Discovery</title>
+  <meta name="description" content="Find the most relevant project case studies for your needs using AI-powered conversational search.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/main.css">
+
+  <!-- API Base (adjust for production) -->
+  <script>window.API_BASE = "";</script>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-gradient" aria-hidden="true"></div>
+
+<!-- Toast container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ============================================================
+     Navigation
+     ============================================================ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo" aria-label="Case Study Match Home">
+      <div class="nav-logo-icon" aria-hidden="true">✦</div>
+      Case Study Match
+    </a>
+    <div class="nav-cta">
+      <button
+        class="btn btn-ghost btn-sm"
+        onclick="window.open('/api/analytics/dashboard', '_blank')"
+        aria-label="View analytics dashboard"
+      >
+        📊 Dashboard
+      </button>
+      <button
+        class="btn btn-primary btn-sm"
+        onclick="window.discoveryForm.open()"
+        aria-label="Start discovery assessment"
+      >
+        ✨ Find My Match
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     Hero Section
+     ============================================================ -->
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-badge" aria-label="AI-Powered, Live">
+        <div class="hero-badge-dot" aria-hidden="true"></div>
+        AI-Powered Case Study Discovery
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        Find the case study<br>
+        <span class="hero-title-gradient">that fits your story</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Chat with our AI to instantly match your challenge to real-world
+        results. Tell us what you're building — we'll show you who we've done
+        it for.
+      </p>
+
+      <div class="hero-actions">
+        <button
+          class="btn btn-primary btn-lg"
+          onclick="window.chatWidget.open()"
+          aria-label="Start AI chat"
+        >
+          💬 Chat with Alex AI
+        </button>
+        <button
+          class="btn btn-ghost btn-lg"
+          onclick="window.discoveryForm.open()"
+          aria-label="Take discovery assessment"
+        >
+          ✨ Discovery Assessment
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="container">
+    <div class="stats-bar" role="list" aria-label="Key statistics">
+      <div class="stat-item" role="listitem">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Case Studies</div>
+      </div>
+      <div class="stat-item" role="listitem">
+        <div class="stat-number">340%</div>
+        <div class="stat-label">Avg MRR Growth</div>
+      </div>
+      <div class="stat-item" role="listitem">
+        <div class="stat-number">4×</div>
+        <div class="stat-label">Conversion Lift</div>
+      </div>
+      <div class="stat-item" role="listitem">
+        <div class="stat-number">AI</div>
+        <div class="stat-label">Powered Matching</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Case Studies Grid
+       ============================================================ -->
+  <section class="section" aria-labelledby="studies-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Case Studies</div>
+          <h2 class="section-title" id="studies-heading">Real results, real stories</h2>
+        </div>
+        <button
+          class="btn btn-ghost btn-sm"
+          onclick="window.caseStudiesGrid.init()"
+          aria-label="Refresh case studies"
+        >
+          ↺ Refresh
+        </button>
+      </div>
+
+      <!-- Grid is populated by analytics.js via API -->
+      <div id="studies-grid" class="studies-grid" role="list" aria-label="Case studies">
+        <!-- Loading skeletons -->
+        <div class="study-card skeleton" style="height:320px" aria-hidden="true"></div>
+        <div class="study-card skeleton" style="height:320px" aria-hidden="true"></div>
+        <div class="study-card skeleton" style="height:320px" aria-hidden="true"></div>
+        <div class="study-card skeleton" style="height:320px" aria-hidden="true"></div>
+      </div>
+
+      <div class="scroll-prompt" aria-hidden="true">
+        <span>Chat with Alex to highlight matching studies above</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <p>
+      Powered by
+      <a href="https://anthropic.com" target="_blank" rel="noopener">Claude AI (claude-opus-4-6)</a>
+      &nbsp;+&nbsp;
+      <a href="https://webflow.com" target="_blank" rel="noopener">Webflow CMS</a>
+      &nbsp;·&nbsp;
+      <a href="/api/health">Health</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CHAT WIDGET
+     ============================================================ -->
+
+<!-- Floating button -->
+<button
+  id="chat-trigger"
+  class="chat-trigger"
+  aria-label="Open AI chat"
+  aria-expanded="false"
+  aria-controls="chat-window"
+>
+  💬
+  <span id="chat-badge" class="chat-trigger-badge hidden" aria-label="New message">1</span>
+</button>
+
+<!-- Chat window -->
+<div
+  id="chat-window"
+  class="chat-window"
+  role="dialog"
+  aria-modal="true"
+  aria-label="AI Case Study Discovery Chat"
+  aria-live="polite"
+>
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="chat-avatar" aria-hidden="true">🤖</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">Alex AI</div>
+      <div class="chat-header-status">Online &mdash; Discovery Consultant</div>
+    </div>
+    <button
+      id="chat-close"
+      class="chat-header-close"
+      aria-label="Close chat"
+    >
+      ✕
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Chat messages">
+    <!-- Populated by chat.js -->
+  </div>
+
+  <!-- Suggestion chips -->
+  <div id="chat-suggestions" class="chat-suggestions hidden" aria-label="Suggested messages">
+    <!-- Populated by chat.js -->
+  </div>
+
+  <!-- Input area -->
+  <div class="chat-input-area">
+    <label for="chat-input" class="sr-only">Type your message</label>
+    <textarea
+      id="chat-input"
+      class="chat-input"
+      placeholder="Describe your challenge or industry..."
+      rows="1"
+      aria-label="Chat input"
+    ></textarea>
+    <button
+      id="chat-send"
+      class="chat-send"
+      aria-label="Send message"
+    >
+      ↑
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     DISCOVERY JOURNEY FORM MODAL
+     ============================================================ -->
+
+<div
+  id="discovery-overlay"
+  class="discovery-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="discovery-title"
+>
+  <div class="discovery-modal" id="discovery-modal">
+
+    <!-- Modal Header -->
+    <div class="discovery-modal-header">
+      <button
+        id="discovery-close"
+        class="discovery-modal-close"
+        aria-label="Close discovery form"
+      >✕</button>
+
+      <!-- Progress -->
+      <div class="discovery-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="discovery-progress-bar">
+          <div id="discovery-progress-fill" class="discovery-progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="discovery-progress-label" class="discovery-progress-label">Step 1 of 6</div>
+      </div>
+    </div>
+
+    <!-- Step Content -->
+    <div class="discovery-modal-body">
+      <div id="discovery-steps">
+        <!-- Populated by discovery.js -->
+      </div>
+
+      <!-- Navigation -->
+      <div class="discovery-nav">
+        <button id="discovery-prev" class="btn btn-ghost" style="display:none;">
+          ← Back
+        </button>
+        <button id="discovery-next" class="btn btn-primary">
+          Continue →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     Scripts
+     ============================================================ -->
+<script src="/js/analytics.js"></script>
+<script src="/js/chat.js"></script>
+<script src="/js/discovery.js"></script>
+
+</body>
+</html>
