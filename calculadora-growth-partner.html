@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Growth Partner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #888;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #a78bfa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.4rem;
+    }
+
+    .field {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: #aaa;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .suffix {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      color: #f0f0f0;
+      font-size: 1rem;
+      padding: 0.7rem 3rem 0.7rem 2.2rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    input[type="number"]:focus {
+      border-color: #a78bfa;
+    }
+
+    .slider-field {
+      margin-bottom: 1.2rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .slider-header label { margin: 0; }
+
+    .slider-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ec4899;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #a78bfa;
+      cursor: pointer;
+    }
+
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .client-btn {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      color: #aaa;
+      font-size: 0.9rem;
+      padding: 0.6rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .client-btn:hover { border-color: #a78bfa; color: #f0f0f0; }
+
+    .client-btn.active {
+      background: #2d1f5e;
+      border-color: #a78bfa;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Results */
+    .results {
+      background: linear-gradient(135deg, #1a0f2e, #1a1020);
+      border: 1px solid #3b1f6e;
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .results h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #a78bfa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.4rem;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #2a1f3d;
+      font-size: 0.95rem;
+    }
+
+    .result-row:last-child { border-bottom: none; }
+
+    .result-label { color: #bbb; }
+
+    .result-value {
+      font-weight: 700;
+      color: #f0f0f0;
+    }
+
+    .result-value.highlight { color: #a78bfa; font-size: 1.05rem; }
+    .result-value.green { color: #34d399; }
+    .result-value.pink { color: #ec4899; }
+
+    .total-box {
+      background: linear-gradient(135deg, #a78bfa22, #ec489922);
+      border: 1px solid #a78bfa55;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-box .label {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .total-box .amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Multi-client */
+    .multi-card {
+      background: #111a11;
+      border: 1px solid #1f3a1f;
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .multi-card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .clients-summary {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .client-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f1f0f;
+      border: 1px solid #1f3a1f;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .client-summary-row .name { color: #aaa; }
+    .client-summary-row .income { color: #34d399; font-weight: 700; }
+
+    .grand-total {
+      background: linear-gradient(135deg, #0f2a1f, #0f1f1a);
+      border: 1px solid #34d39955;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grand-total .label { font-size: 0.95rem; color: #ccc; }
+
+    .grand-total .amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    footer {
+      text-align: center;
+      color: #444;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📈 Calculadora Growth Partner</h1>
+    <p>Simula tus ingresos con la fórmula de comisión incremental</p>
+  </header>
+
+  <!-- Inputs -->
+  <div class="card">
+    <h2>⚙️ Parámetros del cliente</h2>
+
+    <div class="field">
+      <label>Facturación base (antes de entrar tú)</label>
+      <div class="input-wrap">
+        <span class="prefix">$</span>
+        <input type="number" id="base" value="150000" min="0" step="1000" />
+        <span class="suffix">MXN/mes</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Facturación nueva (proyección al mes 3)</label>
+      <div class="input-wrap">
+        <span class="prefix">$</span>
+        <input type="number" id="nueva" value="350000" min="0" step="1000" />
+        <span class="suffix">MXN/mes</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Base fija operativa</label>
+      <div class="input-wrap">
+        <span class="prefix">$</span>
+        <input type="number" id="fijo" value="7500" min="0" step="500" />
+        <span class="suffix">MXN/mes</span>
+      </div>
+    </div>
+
+    <div class="slider-field">
+      <div class="slider-header">
+        <label>Tu comisión por rendimiento</label>
+        <span class="slider-val" id="comision-val">10%</span>
+      </div>
+      <input type="range" id="comision" min="1" max="30" value="10" step="1" />
+    </div>
+  </div>
+
+  <!-- Results por cliente -->
+  <div class="results">
+    <h2>💰 Resultado — 1 Cliente</h2>
+
+    <div class="result-row">
+      <span class="result-label">Facturación base</span>
+      <span class="result-value" id="r-base">$150,000 MXN</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Facturación nueva</span>
+      <span class="result-value highlight" id="r-nueva">$350,000 MXN</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Facturación incremental</span>
+      <span class="result-value green" id="r-incremental">$200,000 MXN</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Tu comisión (10%)</span>
+      <span class="result-value pink" id="r-comision">$20,000 MXN</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Base fija operativa</span>
+      <span class="result-value" id="r-fijo">$7,500 MXN</span>
+    </div>
+
+    <div class="total-box">
+      <span class="label">Tus ingresos totales (1 cliente)</span>
+      <span class="amount" id="r-total">$27,500 MXN</span>
+    </div>
+  </div>
+
+  <!-- Multi-cliente -->
+  <div class="multi-card">
+    <h2>🚀 Proyección Multi-Cliente</h2>
+
+    <div style="margin-bottom:1rem;">
+      <label style="color:#aaa; font-size:0.88rem; display:block; margin-bottom:0.5rem;">Número de clientes simultáneos</label>
+      <div class="clients-grid">
+        <button class="client-btn" data-n="1">1 cliente</button>
+        <button class="client-btn" data-n="2">2 clientes</button>
+        <button class="client-btn active" data-n="3">3 clientes</button>
+        <button class="client-btn" data-n="4">4 clientes</button>
+        <button class="client-btn" data-n="5">5 clientes</button>
+        <button class="client-btn" data-n="6">6 clientes</button>
+      </div>
+    </div>
+
+    <div class="clients-summary" id="clients-summary"></div>
+
+    <div class="grand-total">
+      <span class="label">Total mensual (todos los clientes)</span>
+      <span class="amount" id="r-grand-total">$82,500 MXN</span>
+    </div>
+  </div>
+
+  <footer>Fórmula: Ingresos = Fijo + (Facturación Nueva − Base) × Comisión%</footer>
+</div>
+
+<script>
+  const fmt = n => '$' + Math.round(n).toLocaleString('es-MX') + ' MXN';
+
+  let numClientes = 3;
+
+  function calc() {
+    const base     = parseFloat(document.getElementById('base').value)   || 0;
+    const nueva    = parseFloat(document.getElementById('nueva').value)  || 0;
+    const fijo     = parseFloat(document.getElementById('fijo').value)   || 0;
+    const pct      = parseFloat(document.getElementById('comision').value) / 100;
+
+    const incremental = Math.max(0, nueva - base);
+    const comision    = incremental * pct;
+    const total       = fijo + comision;
+
+    document.getElementById('r-base').textContent        = fmt(base);
+    document.getElementById('r-nueva').textContent       = fmt(nueva);
+    document.getElementById('r-incremental').textContent = fmt(incremental);
+    document.getElementById('r-comision').textContent    = fmt(comision);
+    document.getElementById('r-fijo').textContent        = fmt(fijo);
+    document.getElementById('r-total').textContent       = fmt(total);
+
+    // Multi-cliente
+    const summary = document.getElementById('clients-summary');
+    summary.innerHTML = '';
+    for (let i = 1; i <= numClientes; i++) {
+      const row = document.createElement('div');
+      row.className = 'client-summary-row';
+      row.innerHTML = `<span class="name">Cliente ${i}</span><span class="income">${fmt(total)}</span>`;
+      summary.appendChild(row);
+    }
+
+    document.getElementById('r-grand-total').textContent = fmt(total * numClientes);
+  }
+
+  // Slider label
+  document.getElementById('comision').addEventListener('input', e => {
+    document.getElementById('comision-val').textContent = e.target.value + '%';
+    calc();
+  });
+
+  ['base', 'nueva', 'fijo'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc);
+  });
+
+  // Buttons
+  document.querySelectorAll('.client-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.client-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      numClientes = parseInt(btn.dataset.n);
+      calc();
+    });
+  });
+
+  calc();
+</script>
+</body>
+</html>
